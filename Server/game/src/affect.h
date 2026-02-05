@@ -1,0 +1,320 @@
+#ifndef __INC_AFFECT_H
+#define __INC_AFFECT_H
+
+#include "../../common/length.h"
+
+class CAffect
+{
+	public:
+		DWORD	dwType;
+		BYTE    bApplyOn;
+		long    lApplyValue;
+		DWORD   dwFlag;
+		long	lDuration;
+		long	lSPCost;
+
+		static CAffect* Acquire();
+		static void Release(CAffect* p);
+};
+
+enum EAffectTypes
+{
+	AFFECT_NONE,
+
+	AFFECT_MOV_SPEED		= 200,
+	AFFECT_ATT_SPEED,
+	AFFECT_ATT_GRADE,
+	AFFECT_INVISIBILITY,
+	AFFECT_STR,
+	AFFECT_DEX,			// 205
+	AFFECT_CON,	
+	AFFECT_INT,	
+	AFFECT_FISH_MIND_PILL,
+
+	AFFECT_POISON,
+	AFFECT_STUN,		// 210
+	AFFECT_SLOW,
+	AFFECT_DUNGEON_READY,
+	AFFECT_DUNGEON_UNIQUE,
+
+	AFFECT_BUILDING,
+	AFFECT_REVIVE_INVISIBLE,	// 215
+	AFFECT_FIRE,
+	AFFECT_CAST_SPEED,
+	AFFECT_HP_RECOVER_CONTINUE,
+	AFFECT_SP_RECOVER_CONTINUE,
+
+	AFFECT_POLYMORPH,		// 220
+	AFFECT_MOUNT,
+
+	AFFECT_WAR_FLAG,		// 222
+
+	AFFECT_BLOCK_CHAT,		// 223
+	AFFECT_CHINA_FIREWORK,
+
+	AFFECT_BOW_DISTANCE,	// 225
+	AFFECT_DEF_GRADE,		// 226
+
+	AFFECT_BONUS_MONSTER,	// 227
+	AFFECT_BONUS_METIN,		// 228
+	AFFECT_BONUS_BOSS,		// 229
+	AFFECT_CRTICIAL_PCT,	// 230
+	AFFECT_PENETRATE_PCT,	// 231
+
+	AFFECT_RAMADAN_ABILITY = 300,
+	AFFECT_RAMADAN_RING	   = 301,
+
+	AFFECT_NOG_ABILITY = 302,
+	AFFECT_HOLLY_STONE_POWER = 303,
+
+	AFFECT_PREMIUM_START	= 500,
+	AFFECT_EXP_BONUS		= 500,	// °æÇèÀÇ ¹ÝÁö
+	AFFECT_ITEM_BONUS		= 501,	// µµµÏÀÇ Àå°©
+	AFFECT_SAFEBOX		= 502,  // PREMIUM_SAFEBOX,
+	AFFECT_AUTOLOOT		= 503,	// PREMIUM_AUTOLOOT,
+	AFFECT_FISH_MIND		= 504,	// PREMIUM_FISH_MIND,
+	AFFECT_MARRIAGE_FAST	= 505,	// ¿ø¾ÓÀÇ ±êÅÐ
+	AFFECT_GOLD_BONUS		= 506,	// µ· µå·ÓÈ®·ü 50%Áõ°¡
+	AFFECT_PREMIUM_VOTE_MONSTER = 507,
+	AFFECT_PREMIUM_VOTE_DROP = 508,
+	AFFECT_PREMIUM_END		= 509,
+
+	AFFECT_MALL			= 510,	// ¸ô ¾ÆÀÌÅÛ ¿¡ÆåÆ®
+	AFFECT_NO_DEATH_PENALTY	= 511,	// ¿ë½ÅÀÇ °¡È£ (°æÇèÄ¡°¡ ÆÐ³ÎÆ¼¸¦ ÇÑ¹ø ¸·¾ÆÁØ´Ù)
+	AFFECT_SKILL_BOOK_BONUS	= 512,	// ¼±ÀÎÀÇ ±³ÈÆ (Ã¥ ¼ö·Ã ¼º°ø È®·üÀÌ 50% Áõ°¡)
+	AFFECT_SKILL_NO_BOOK_DELAY	= 513,	// ÁÖ¾È¼ú¼­
+
+	AFFECT_HAIR	= 514,	// Çì¾î È¿°ú
+	AFFECT_COLLECT = 515, //¼öÁýÄù½ºÆ® 
+	AFFECT_EXP_BONUS_EURO_FREE = 516, // °æÇèÀÇ ¹ÝÁö (À¯·´ ¹öÀü 14 ·¹º§ ÀÌÇÏ ±âº» È¿°ú)
+	AFFECT_EXP_BONUS_EURO_FREE_UNDER_15 = 517,
+	AFFECT_UNIQUE_ABILITY = 518,
+
+	AFFECT_CUBE_1,
+	AFFECT_CUBE_2,
+	AFFECT_CUBE_3,
+	AFFECT_CUBE_4,
+	AFFECT_CUBE_5,
+	AFFECT_CUBE_6,
+	AFFECT_CUBE_7,
+	AFFECT_CUBE_8,
+	AFFECT_CUBE_9,
+	AFFECT_CUBE_10,
+	AFFECT_CUBE_11,
+	AFFECT_CUBE_12,
+
+	AFFECT_BLEND,
+
+	AFFECT_HORSE_NAME,
+	AFFECT_MOUNT_BONUS,
+
+	AFFECT_AUTO_HP_RECOVERY = 534,
+	AFFECT_AUTO_SP_RECOVERY = 535,
+
+#if defined(__BL_OFFICIAL_LOOT_FILTER__) && defined(__PREMIUM_LOOT_FILTER__)
+	AFFECT_LOOTING_SYSTEM = 537,
+#endif
+
+	AFFECT_DRAGON_SOUL_QUALIFIED = 540,
+	AFFECT_DRAGON_SOUL_DECK_0 = 541,
+	AFFECT_DRAGON_SOUL_DECK_1 = 542,
+
+#ifdef ENABLE_ANTI_EXP
+	AFFECT_EXP_CURSE = 543,
+#endif
+
+#ifdef ENABLE_DS_SET
+	AFFECT_DS_SET			  = 545,
+#endif
+
+	AFFECT_OLD_PET = 555,
+
+	AFFECT_CRYSTAL = 556,
+
+	AFFECT_EVENT_BATTLEPASS = 557,
+	AFFECT_EVENT_EASTER = 558,
+	AFFECT_SHARD_CRYSTAL = 559,
+
+	AFF_BIO_1, 
+	AFF_BIO_2, 
+	AFF_BIO_3, 
+	AFF_BIO_4, 
+	AFF_BIO_5, 
+	AFF_BIO_6, 
+	AFF_BIO_7,
+	AFF_BIO_8, 
+	AFF_BIO_9, 
+	AFF_BIO_10,
+	AFF_BIO_11,
+	AFF_BIO_12,
+	AFF_BIO_13,
+	AFF_BIO_14,
+	AFFECT_SKILL_BOOK_BONUS_OVER_P	= 600,	// Lecture concentrée leg
+	AFFECT_SKILL_NO_BOOK_DELAY_OVER_P	= 601,	// Parcho exo Leg
+
+#ifdef ENABLE_MELEY_LAIR_DUNGEON
+	AFFECT_STATUE = 700,
+#endif
+
+#ifdef USE_PREMIUM_AFFECT
+	AFFECT_PREMIUM_USER = 714,
+#endif
+
+#ifdef __SKILL_TREE__
+	AFFECT_SKILL_TREE = 784,
+#endif
+
+#ifdef RENEWAL_PICKUP_AFFECT
+	AFFECT_PICKUP_ENABLE = 810,
+	AFFECT_PICKUP_DEACTIVE = 811,
+#endif
+
+#ifdef METINSTONES_QUEUE
+	AFFECT_AUTO_METIN_FARM = 821,
+#endif
+
+#ifdef __STAGE_EVENT__
+	AFFECT_STAGE_EVENT = 822,
+#endif
+
+	AFFECT_BLESSING_ENABLE = 824,
+	
+	AFFECT_AUTO_DESTROY = 825,
+	AFFECT_AUTO_SELL = 826,
+	AFFECT_AUTO_DESTROY_DEACTIVE = 827,
+	AFFECT_AUTO_SELL_DEACTIVE = 828,
+// #if defined(__AUTOMATIC_HUNTING_SYSTEM__) && !defined(USE_PREMIUM_AFFECT)
+	AFFECT_AUTO_HUNT = 840,
+// #endif
+// #if defined(__AUTOMATIC_HUNTING_SYSTEM__)
+	AFFECT_AUTO_USE = 841,
+// #endif
+
+#ifdef ENABLE_IKASHOP_RENEWAL
+#ifdef EXTEND_IKASHOP_ULTIMATE
+	AFFECT_SEARCH_SHOP_PREMIUM = 842,
+#endif
+#endif
+
+#ifdef __LEADERSHIP__BONUS__
+	AFF_LEADERSHIP = 901,
+#endif
+
+	AFFECT_VOTE_START = 902,
+	AFFECT_VOTE_END		= AFFECT_VOTE_START + VOTE_BUFF_MAX_NUM - 1,
+	
+	AFFECT_QUEST_START_IDX = 1000
+};
+
+enum EAffectBits
+{   
+	AFF_NONE,
+
+	AFF_YMIR,
+	AFF_INVISIBILITY,
+	AFF_SPAWN,
+
+	AFF_POISON,
+	AFF_SLOW,
+	AFF_STUN,
+
+	AFF_DUNGEON_READY,		// ´øÀü¿¡¼­ ÁØºñ »óÅÂ
+	AFF_DUNGEON_UNIQUE,		// ´øÀü À¯´ÏÅ© (Å¬¶óÀÌ¾ðÆ®¿¡¼­ ÄÃ¸µµÇÁö¾ÊÀ½)
+
+	AFF_BUILDING_CONSTRUCTION_SMALL,
+	AFF_BUILDING_CONSTRUCTION_LARGE,
+	AFF_BUILDING_UPGRADE,
+
+	AFF_MOV_SPEED_POTION,
+	AFF_ATT_SPEED_POTION,
+
+	AFF_FISH_MIND,
+
+	AFF_JEONGWIHON,		// Àü±ÍÈ¥
+	AFF_GEOMGYEONG,		// °Ë°æ
+	AFF_CHEONGEUN,		// Ãµ±ÙÃß
+	AFF_GYEONGGONG,		// °æ°ø¼ú
+	AFF_EUNHYUNG,		// ÀºÇü¹ý
+	AFF_GWIGUM,			// ±Í°Ë
+	AFF_TERROR,			// °øÆ÷
+	AFF_JUMAGAP,		// ÁÖ¸¶°©
+	AFF_HOSIN,			// È£½Å
+	AFF_BOHO,			// º¸È£
+	AFF_KWAESOK,		// Äè¼Ó
+	AFF_MANASHIELD,		// ¸¶³ª½¯µå
+	AFF_MUYEONG,		// ¹«¿µÁø affect
+	AFF_REVIVE_INVISIBLE,	// ºÎÈ°½Ã Àá½Ãµ¿¾È ¹«Àû
+	AFF_FIRE,			// Áö¼Ó ºÒ µ¥¹ÌÁö
+	AFF_GICHEON,		// ±âÃµ´ë°ø
+	AFF_JEUNGRYEOK,		// Áõ·Â¼ú
+	AFF_TANHWAN_DASH,		// ÅºÈ¯°Ý¿ë ´Þ¸®±â¾îÆåÆ®
+	AFF_PABEOP,			// ÆÄ¹ý¼ú
+	AFF_CHEONGEUN_WITH_FALL,	// Ãµ±ÙÃß
+	AFF_POLYMORPH,
+	AFF_WAR_FLAG1,
+	AFF_WAR_FLAG2,
+	AFF_WAR_FLAG3,
+
+	AFF_CHINA_FIREWORK,
+
+	AFF_HAIR,	// Çì¾î
+	AFF_GERMANY, // µ¶ÀÏ 
+	AFF_RAMADAN_RING,
+
+#ifdef __BUFFI_SUPPORT__
+	AFF_BUFFI_HOSIN,
+	AFF_BUFFI_GICHEON,
+	AFF_BUFFI_KWAESOK,
+	AFF_BUFFI_JEUNGRYEOK,
+#endif
+// #if defined(__AUTOMATIC_HUNTING_SYSTEM__) && !defined(USE_PREMIUM_AFFECT)
+	AFFECT_AUTO,
+// #endif
+
+// #ifdef ENABLE_MELEY_LAIR_DUNGEON
+	AFF_STATUE1,
+	AFF_STATUE2,
+	AFF_STATUE3,
+	AFF_STATUE4,
+// #endif
+
+	AFF_BITS_MAX
+};
+
+extern void SendAffectAddPacket(LPDESC d, CAffect * pkAff);
+
+// AFFECT_DURATION_BUG_FIX
+enum AffectVariable
+{
+	// Affect°¡ ¹«ÇÑ´ë·Î µé¾î°¡ ÀÖ¾î¾ß ÇÒ °æ¿ì »ç¿ë.
+	// ½Ã°£À» °è¼Ó ÁÙÀÌ±â ¶§¹®¿¡ ¸Å¿ì Å«°ªÀ¸·Î ¹«ÇÑ´ë¸¦ ¿¡¹Ä·¹ÀÌ¼ÇÇÔ.
+	//// 24ºñÆ®´Â ÀûÀ¸¹Ç·Î 25ºñÆ®¸¦ »ç¿ë.
+	// ... 25ºñÆ® »ç¿ëÇÑ´Ù°í ÇØ³õ°í¼± 29bit »ç¿ëÇÏ°í ÀÖ´Â ¾öÃ»³­ ÁÖ¼®ÀÌ¶õ...
+	// collect quest¿¡¼­ ¹«ÇÑ ½Ã°£À» 60³âÀ¸·Î »ç¿ëÇÏ°í ÀÖÀ¸¹Ç·Î, ¿©±âµµ 60³âÀ¸·Î ÇÏÀÚ.
+
+	INFINITE_AFFECT_DURATION = 60 * 365 * 24 * 60 * 60
+};
+// END_AFFECT_DURATION_BUG_FIX
+
+#ifdef USE_PREMIUM_AFFECT
+#define IS_PREMIUM_USER_AFFECT(type) \
+    ( ((type) >= AFFECT_PREMIUM_START && (type) <= AFFECT_PREMIUM_END) || \
+      ((type) == AFFECT_PREMIUM_USER) )
+#else
+#define IS_PREMIUM_USER_AFFECT(type) (0)
+#endif
+
+#define IS_NO_SAVE_AFFECT(type) \
+    ( ((type) == AFFECT_WAR_FLAG) || \
+      ((type) == AFFECT_REVIVE_INVISIBLE) || \
+      ((type) == AFFECT_AUTO_USE) || \
+      (((type) >= AFFECT_PREMIUM_START) && ((type) <= AFFECT_PREMIUM_END)) )
+
+#define IS_NO_CLEAR_ON_DEATH_AFFECT(type) \
+    ( ((type) == AFFECT_BLOCK_CHAT) || \
+      ((type) == AFFECT_PREMIUM_USER) || \
+      ((type) == AFFECT_AUTO_USE) || \
+      (((type) >= 500) && ((type) < 600)) || \
+      (((type) >= AFFECT_VOTE_START) && ((type) <= AFFECT_VOTE_END)) )
+
+#endif // __INC_AFFECT_H

@@ -1,0 +1,7 @@
+libgame.a
+libpoly.a
+libsql.a
+libthecore.a
+build
+.idea
+.clion

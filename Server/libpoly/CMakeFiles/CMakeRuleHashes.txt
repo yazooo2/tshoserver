@@ -1,0 +1,8 @@
+# Hashes of file build rules.
+0f29400348643124ac6db594eab235f2 /usr/home/oldschool/src/Server/game/build/CMakeFiles/limit_time
+348e97c306f0967a7e5a7b9f76f66781 CMakeFiles/clear
+1c139d23d2355cdc3ce94ccc54fe21ef CMakeFiles/move
+11e621e10ccf9ebf55b619314f9bd113 CMakeFiles/quest
+aa39790aaa3050eed3951b58acbadd82 CMakeFiles/restart
+a2dfb7a1c8e043752ceaaaa6e6e9bc4f CMakeFiles/start
+99a2e29c21820b3c3a5e7c50b994fc5a CMakeFiles/stop

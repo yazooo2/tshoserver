@@ -1,0 +1,64 @@
+name: Discord • Rich Embed
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post rich embed to Discord
+        env:
+          WEBHOOK_URL:  ${{ secrets.DISCORD_WEBHOOK_URL }}
+          REPO:         ${{ github.repository }}
+          REF:          ${{ github.ref_name }}
+          ACTOR:        ${{ github.actor }}
+          COMPARE:      ${{ github.event.compare }}
+          HEAD_MSG:     ${{ github.event.head_commit.message }}
+          HEAD_URL:     ${{ github.event.head_commit.url }}
+          # --- à personnaliser par dépôt ---
+          REPO_ALIAS:   Source-Server          # ex: Server / Client
+          EMBED_HEX:    FF6B6B                 # ex: FF6B6B / 2ECC71
+          MENTION:      "<@&1418923094755512330>"   # remplace par l’ID réel du rôle
+        run: |
+          set -e
+          if [ -z "$WEBHOOK_URL" ]; then echo "Secret DISCORD_WEBHOOK_URL manquant"; exit 1; fi
+
+          DISPLAY_NAME="${REPO_ALIAS:-$REPO}"
+          [ -z "$EMBED_HEX" ] && EMBED_HEX="2F3136"
+          COLOR=$((16#$EMBED_HEX))
+
+          # 1ère ligne du head commit + troncature 140
+          HEAD_TITLE="$(printf '%s' "$HEAD_MSG" | head -n1)"
+          [ "${#HEAD_TITLE}" -gt 140 ] && HEAD_TITLE="${HEAD_TITLE:0:139}…"
+
+          # JSON-escape sûr via Python (petites one-liners)
+          j() { python3 -c 'import json,sys; print(json.dumps(sys.stdin.read()))'; }
+          USERNAME_JSON=$(printf 'GitHub • %s' "$DISPLAY_NAME" | j)
+          CONTENT_JSON=$(printf '%s' "$MENTION" | j)
+          TITLE_JSON=$(printf 'Push sur %s (%s)' "$DISPLAY_NAME" "$REF" | j)
+          DESC_TEXT=$(printf '**Pousseur :** %s\n**Head commit :** %s\n<%s>' "$ACTOR" "$HEAD_TITLE" "$HEAD_URL")
+          DESC_JSON=$(printf '%s' "$DESC_TEXT" | j)
+          COMPARE_JSON=$(printf '%s' "$COMPARE" | j)
+
+          # Construire le payload final
+          read -r -d '' PAYLOAD <<EOF || true
+          {
+            "username": $USERNAME_JSON,
+            "content": $CONTENT_JSON,
+            "allowed_mentions": { "parse": ["roles"] },
+            "embeds": [
+              {
+                "title": $TITLE_JSON,
+                "url": $COMPARE_JSON,
+                "description": $DESC_JSON,
+                "color": $COLOR,
+                "footer": { "text": "GitHub ? Discord" },
+                "thumbnail": { "url": "https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" }
+              }
+            ]
+          }
+          EOF
+
+          curl -sS -H "Content-Type: application/json" -d "$PAYLOAD" "$WEBHOOK_URL"
